@@ -1,4 +1,4 @@
-// Shows Loomian sprites and the item, type and move-category icons listed in assets.js (files in img/).
+// Shows the Loomian menu icons and the item, type and move-category icons listed in assets.js (files in img/).
 // It only adds pictures: it reads the calculator's dropdowns and fields and never changes a value.
 
 (function () {
@@ -93,17 +93,6 @@
     }
 
     function refreshSide(side) {
-        let name = $("#pokes" + side).val();
-        let gender = $("#gender" + side).val();
-        let sprite = document.getElementById("sprite" + side);
-        if (sprite) {
-            let url = loomianArtFor(name, gender, "model");
-            sprite.hidden = !url;
-            if (url && sprite.getAttribute("src") != url) sprite.src = url;
-            sprite.alt = name || "";
-            sprite.parentElement.classList.toggle("empty", !url);
-        }
-
         for (let slot of moveSlots) {
             let typeInput = document.getElementById("move" + slot + "Type" + side);
             let catInput = document.getElementById("move" + slot + "MR" + side);
@@ -132,6 +121,8 @@
         try {
             refreshSide(1);
             refreshSide(2);
+            // Other presentation-only passes, such as the colour coding in colors.js.
+            for (let decorate of window.calcDecorators || []) decorate();
             // The script sometimes sets these values directly; redraw the shown choice.
             // jQuery would also run the select's inline onchange, so it is switched off while redrawing.
             for (let sel of iconSelects) {
@@ -162,7 +153,7 @@
         for (let sel of iconSelects) {
             $(sel).select2({ minimumResultsForSearch: /item/.test(sel) ? 0 : Infinity, dropdownAutoWidth: true });
         }
-        // Gender switches between male and female art for Loomians that have both.
+        // Gender switches between male and female icons for Loomians that have both.
         $("#gender1, #gender2").on("change", function () {
             let side = this.id.slice(-1);
             let pokes = $("#pokes" + side)[0];
