@@ -5,6 +5,9 @@
    side by side, then the Energy Breakpoint Calculator.
    ========================================================================== */
 
+/* No animations anywhere: every change shows at once. */
+*, *::before, *::after { transition: none !important; animation: none !important; }
+
 /* IBM Plex Sans and Mono are linked from index.html, so they load alongside this file instead of after it. */
 
 :root {
@@ -249,7 +252,6 @@ textarea {
   color: var(--text);
   border: 1px solid var(--border);
   border-radius: 6px;
-  transition: border-color 0.12s, box-shadow 0.12s;
 }
 
 select { border-radius: 12px; }
@@ -324,7 +326,6 @@ input[type="checkbox"]:not(.hiddenToUser) {
   text-align: center;
   cursor: pointer;
   user-select: none;
-  transition: background 0.12s, color 0.12s, border-color 0.12s;
 }
 
 .radiolbl:hover { position: relative; z-index: 2; }
@@ -407,7 +408,6 @@ button.right.radiolbl { width: auto; margin-top: -2px; white-space: nowrap; }
   text-overflow: ellipsis;
   white-space: nowrap;
   cursor: pointer;
-  transition: transform 0.12s, background 0.12s, border-color 0.12s;
 }
 .resultlbl:hover { border-color: var(--accent); background: var(--input-bg); }
 
@@ -562,7 +562,6 @@ button.right.radiolbl { width: auto; margin-top: -2px; white-space: nowrap; }
   width: 100%;
   height: 100%;
   border-radius: 999px;
-  transition: width 0.25s ease, background-color 0.25s;
 }
 .greenHPBar { background: var(--hp-green); }
 .yellowHPBar { background: var(--hp-yellow); }

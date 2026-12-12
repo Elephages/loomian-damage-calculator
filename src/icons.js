@@ -35,8 +35,6 @@
     function icon(url, className, title) {
         let img = document.createElement("img");
         img.alt = "";
-        img.loading = "lazy";
-        img.decoding = "async";
         img.className = className;
         img.src = url;
         if (title) img.title = title;
