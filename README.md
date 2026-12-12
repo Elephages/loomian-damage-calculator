@@ -4,6 +4,8 @@ This is the repository for the Loomian Legacy Damage Calculator
 
 ## About this version
 
+Use it at **https://elephages.github.io/loomian-damage-calculator/**.
+
 This is a restyled copy of [saucesoy's Loomian Legacy Damage Calculator](https://github.com/saucesoy/Damage-Calculator).
 The damage calculations are the original's; this version changes how the page looks and responds:
 
