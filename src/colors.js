@@ -23,6 +23,16 @@
         return document.getElementById(id);
     }
 
+    // Swap one class from a group for another, touching the element only if it changes.
+    function setOneClass(element, group, cls) {
+        if (!element || element.dataset.colour === cls) return;
+        element.classList.remove(...group);
+        if (cls) element.classList.add(cls);
+        element.dataset.colour = cls;
+    }
+
+    const STAGE_CLASSES = ["stage-pos", "stage-neg", "stage-neutral"];
+
     function stageClass(value) {
         let n = parseInt(value);
         if (isNaN(n) || n == 0) return "stage-neutral";
@@ -35,8 +45,7 @@
         for (let name of STAGE_SELECTS) {
             let select = el(name + side);
             if (!select) continue;
-            select.classList.remove("stage-pos", "stage-neg", "stage-neutral");
-            select.classList.add(stageClass(select.value));
+            setOneClass(select, STAGE_CLASSES, stageClass(select.value));
             if (!select.dataset.optionsColored) {
                 for (let opt of select.options) opt.className = stageClass(opt.value || opt.text);
                 select.dataset.optionsColored = "1";
@@ -49,8 +58,7 @@
     function colorStatus(side) {
         let select = el("status" + side);
         if (select) {
-            select.classList.remove(...STATUS_CLASSES);
-            if (STATUS_CLASS[select.value]) select.classList.add(STATUS_CLASS[select.value]);
+            setOneClass(select, STATUS_CLASSES, STATUS_CLASS[select.value] || "");
             if (!select.dataset.optionsColored) {
                 for (let opt of select.options) if (STATUS_CLASS[opt.value]) opt.className = STATUS_CLASS[opt.value];
                 select.dataset.optionsColored = "1";
@@ -66,9 +74,13 @@
                 let t = i / (count - 1);
                 let rgb = from.map((c, k) => Math.round(c + (to[k] - c) * t));
                 let colour = "rgb(" + rgb.join(",") + ")";
-                counter.options[i].style.color = colour;
-                if (i == counter.selectedIndex) counter.style.color = colour;
+                if (!counter.dataset.optionsColored) counter.options[i].style.color = colour;
+                if (i == counter.selectedIndex && counter.dataset.shownColour != colour) {
+                    counter.style.color = colour;
+                    counter.dataset.shownColour = colour;
+                }
             }
+            counter.dataset.optionsColored = "1";
         }
     }
 
@@ -84,22 +96,20 @@
     }
 
     function colorStatNumbers(side) {
-        for (let name of STAT_SPANS) {
-            let span = el(name + side);
-            if (span) span.classList.remove(...STATUS_CLASSES);
-        }
+        let wanted = {};
         let status = el("status" + side) ? el("status" + side).value : "healthy";
         let types = currentTypes(side);
         let ability = el("ability" + side) ? el("ability" + side).value : "";
 
         // Same exceptions the calculator applies: a Loomian of the matching type, or with these abilities, is unaffected.
         if (status == "burned" && !types.includes("Fire") && ability != "Vigorous" && ability != "Aqua Body") {
-            el("statAtk" + side).classList.add("status-burned");
+            wanted.statAtk = "status-burned";
         } else if (status == "freezing" && !types.includes("Ice")) {
-            el("statAtkR" + side).classList.add("status-frozen");
+            wanted.statAtkR = "status-frozen";
         } else if (status == "paralasis" && !types.includes("Electric") && ability != "Thriving Pace") {
-            el("statSpd" + side).classList.add("status-paralyzed");
+            wanted.statSpd = "status-paralyzed";
         }
+        for (let name of STAT_SPANS) setOneClass(el(name + side), STATUS_CLASSES, wanted[name] || "");
     }
 
     // ---------- Type effectiveness ----------
@@ -165,8 +175,11 @@
             let multi = moveEffect(label.textContent.trim(), side, typeInput && typeInput.value);
             let cls = multi == null ? "" : effClass(multi);
 
-            dmg.classList.remove(...EFF_CLASSES);
-            if (cls) dmg.classList.add(cls);
+            if (dmg.dataset.eff != cls) {
+                dmg.classList.remove(...EFF_CLASSES);
+                if (cls) dmg.classList.add(cls);
+                dmg.dataset.eff = cls;
+            }
 
             // A small 2× / ½× / Immune tag after the damage, kept as the row's last item.
             let badge = dmg.parentElement.querySelector(".eff-badge");
@@ -175,9 +188,15 @@
                 badge.className = "eff-badge";
                 dmg.parentElement.appendChild(badge);
             }
-            badge.textContent = cls ? effLabel(multi) : "";
-            badge.className = "eff-badge" + (cls ? " " + cls : "");
+            let text = cls ? effLabel(multi) : "";
+            if (badge.textContent != text) badge.textContent = text;
+            let badgeClass = "eff-badge" + (cls ? " " + cls : "");
+            if (badge.className != badgeClass) badge.className = badgeClass;
             badge.hidden = !cls || dmg.style.display == "none";
+            if (slot == "Soul") {
+                let hide = label.style.display == "none";
+                if (dmg.parentElement.hidden != hide) dmg.parentElement.hidden = hide;
+            }
         }
     }
 
@@ -284,8 +303,8 @@
     window.calcDecorators.push(colorAll);
 
     $(document).ready(function () {
-        // Changing only the counter or a stage doesn't always rerun a full update, so recolour on any change.
-        $(document).on("change", "select, input", function () { setTimeout(colorAll, 0); });
+        // Every field reruns the calculator's update, which already triggers a recolour; this catches anything that doesn't.
+        $(document).on("change", "select, input", function () { window.scheduleCalcRefresh(); });
         colorAll();
     });
 })();

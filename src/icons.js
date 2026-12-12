@@ -28,49 +28,89 @@
         return movesByName[name] || null;
     }
 
+    function removeBroken() {
+        this.remove();
+    }
+
     function icon(url, className, title) {
-        let img = $("<img alt=\"\" loading=\"lazy\">").addClass(className).attr("src", url);
-        if (title) img.attr("title", title);
-        img.on("error", function () { $(this).remove(); });
+        let img = document.createElement("img");
+        img.alt = "";
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.className = className;
+        img.src = url;
+        if (title) img.title = title;
+        img.onerror = removeBroken;
         return img;
     }
 
+    function blank(className) {
+        let span = document.createElement("span");
+        span.className = className;
+        return span;
+    }
+
     // ---------- Searchable dropdowns: icons in the list and in the chosen value ----------
+
+    // Finished rows, by dropdown kind and option. Lists of 400+ options are drawn each time one opens,
+    // so each row is built once and copied after that.
+    const rowCache = new Map();
+
+    function buildRow(kind, value, text, gender) {
+        let row = document.createElement("span");
+        row.className = "opt";
+        if (kind == "loomian") {
+            let url = loomianArtFor(value, gender, "menu");
+            row.appendChild(url ? icon(url, "opt-sprite") : blank("opt-sprite"));
+        } else if (kind == "item") {
+            let path = itemArt[value] || itemArt[text];
+            row.appendChild(path ? icon(artUrl(path), "opt-icon") : blank("opt-icon"));
+        } else if (kind == "type") {
+            let url = typeUrl(text);
+            row.appendChild(url ? icon(url, "opt-icon") : blank("opt-icon"));
+        } else if (kind == "move") {
+            let move = value != "(No Move)" ? moveInfo(value) : null;
+            row.appendChild(move && move.type ? icon(typeUrl(move.type), "opt-icon", move.type) : blank("opt-icon"));
+            if (move && categoryArt[move.mr]) row.appendChild(icon(artUrl(categoryArt[move.mr]), "opt-icon opt-cat", move.mr));
+        }
+        let label = document.createElement("span");
+        label.className = "opt-text";
+        label.textContent = text;
+        row.appendChild(label);
+        return row;
+    }
 
     function decorate(state, chosen) {
         if (!state.id || !state.element) return state.text;
         let select = state.element.parentElement;
         if (select && select.tagName == "OPTGROUP") select = select.parentElement;
         let id = select ? select.id : "";
-        let row = $("<span class=\"opt\"></span>");
+        let kind, gender = "";
 
         if (/^pokes[12]$/.test(id)) {
-            let side = id.slice(-1);
-            let gender = $("#gender" + side).val();
-            let url = loomianArtFor(state.id, gender, "menu");
-            if (url) row.append(icon(url, "opt-sprite"));
-            else row.append("<span class=\"opt-sprite\"></span>");
+            kind = "loomian";
+            gender = $("#gender" + id.slice(-1)).val() || "";
         } else if (/^item(1|2|BP)$/.test(id)) {
-            let path = itemArt[state.id] || itemArt[state.text];
-            if (path) row.append(icon(artUrl(path), "opt-icon"));
-            else row.append("<span class=\"opt-icon\"></span>");
+            kind = "item";
         } else if (/^(primaryType|secondaryType)[12]$|^bpType$/.test(id)) {
-            let url = typeUrl(state.text);
-            if (url) row.append(icon(url, "opt-icon"));
-            else row.append("<span class=\"opt-icon\"></span>");
+            kind = "type";
         } else if (/^move(One|Two|Three|Four)[12]$|^moveBPDropdown\d?$/.test(id)) {
             // The move row already shows the type and category beside the chosen move, so only the list gets icons.
             if (chosen && /[12]$/.test(id)) return state.text;
-            let move = state.id != "(No Move)" ? moveInfo(state.id) : null;
-            if (move && move.type) row.append(icon(typeUrl(move.type), "opt-icon", move.type));
-            else row.append("<span class=\"opt-icon\"></span>");
-            if (move && categoryArt[move.mr]) row.append(icon(artUrl(categoryArt[move.mr]), "opt-icon opt-cat", move.mr));
+            kind = "move";
         } else {
             return state.text;
         }
 
-        row.append($("<span class=\"opt-text\"></span>").text(state.text));
-        return row;
+        let key = kind + "|" + gender + "|" + state.id + "|" + state.text;
+        let row = rowCache.get(key);
+        if (!row) {
+            row = buildRow(kind, state.id, state.text, gender);
+            rowCache.set(key, row);
+        }
+        let copy = row.cloneNode(true);
+        for (let img of copy.querySelectorAll("img")) img.onerror = removeBroken;
+        return copy;
     }
 
     // Set before any dropdown is made, so the script's own re-creation of dropdowns keeps the icons.
@@ -85,11 +125,19 @@
 
     const moveSlots = ["One", "Two", "Three", "Four"];
 
+    // Only touch the page when something actually changed, so a redraw costs the browser nothing otherwise.
+    function setBackgroundIcon(element, url) {
+        let image = url ? "url(\"" + url + "\")" : "";
+        if (element.style.backgroundImage != image && element.dataset.icon != url) element.style.backgroundImage = image;
+        element.dataset.icon = url;
+        if (element.classList.contains("has-icon") != !!url) element.classList.toggle("has-icon", !!url);
+    }
+
     function setInputIcon(input, url, title) {
         if (!input) return;
-        input.style.backgroundImage = url ? "url(\"" + url + "\")" : "";
-        input.classList.toggle("has-icon", !!url);
-        input.title = title || input.value || "";
+        setBackgroundIcon(input, url);
+        let newTitle = title || input.value || "";
+        if (input.title != newTitle) input.title = newTitle;
     }
 
     function refreshSide(side) {
@@ -107,8 +155,7 @@
                 let labelText = label.textContent.trim();
                 let move = labelText != "(No Move)" ? moveInfo(labelText) : null;
                 let url = move && move.type ? typeUrl(move.type) : "";
-                label.style.backgroundImage = url ? "url(\"" + url + "\")" : "";
-                label.classList.toggle("has-icon", !!url);
+                setBackgroundIcon(label, url);
             }
         }
     }
@@ -123,11 +170,14 @@
             refreshSide(2);
             // Other presentation-only passes, such as the colour coding in colors.js.
             for (let decorate of window.calcDecorators || []) decorate();
-            // The script sometimes sets these values directly; redraw the shown choice.
+            // The script sometimes sets these values directly; redraw the shown choice when it no longer matches.
             // jQuery would also run the select's inline onchange, so it is switched off while redrawing.
             for (let sel of iconSelects) {
                 let el = $(sel);
                 if (!el.data("select2")) continue;
+                let option = el[0].options[el[0].selectedIndex];
+                let shown = el.next(".select2-container").find(".select2-selection__rendered").attr("title");
+                if (option && shown == option.text) continue;
                 let handler = el[0].onchange;
                 el[0].onchange = null;
                 el.trigger("change.select2");
@@ -138,13 +188,27 @@
         }
     }
 
+    // One change can run the calculator's update several times in a row (choosing a Loomian runs it about ten times),
+    // so the redraw waits until all of them have finished and then runs once.
+    let refreshQueued = false;
+
+    function scheduleRefresh() {
+        if (refreshQueued) return;
+        refreshQueued = true;
+        queueMicrotask(function () {
+            refreshQueued = false;
+            refreshAll();
+        });
+    }
+    window.scheduleCalcRefresh = scheduleRefresh;
+
     // Redraw after the calculator's own updates. Inline handlers and the script call these by name, so wrapping them here covers every path.
     for (let fn of ["update", "loadSets", "updateItem", "updateAbility", "updateFormat"]) {
         let original = window[fn];
         if (typeof original != "function") continue;
         window[fn] = function () {
             let result = original.apply(this, arguments);
-            refreshAll();
+            scheduleRefresh();
             return result;
         };
     }
