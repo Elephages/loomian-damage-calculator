@@ -23,21 +23,49 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link href="src/style.css?v=8" rel="stylesheet">
+    <link href="src/style.css?v=13" rel="stylesheet">
 </head>
 
 <body class="dark" onpagehide="saveCookie()">
     <h1 id="title">
         <span class="logo-mark" aria-hidden="true">
+            <!-- The Ace Disc from Loomian Legacy in its own colours: near-black body, violet rim and
+                 spokes, glowing red core, and a magenta gem with a red centre on each side. -->
             <svg viewBox="0 0 64 64" focusable="false">
                 <defs>
-                    <linearGradient id="logoGrad" x1="0" x2="1" y1="0" y2="1">
-                        <stop offset="0%" stop-color="#6f8bff" />
-                        <stop offset="100%" stop-color="#4c72ff" />
+                    <linearGradient id="aceRim" gradientUnits="userSpaceOnUse" x1="10" y1="8" x2="54" y2="56">
+                        <stop offset="0%" stop-color="#a77bff" />
+                        <stop offset="100%" stop-color="#7348e0" />
                     </linearGradient>
+                    <radialGradient id="aceCore" gradientUnits="userSpaceOnUse" cx="32" cy="34" r="9">
+                        <stop offset="0%" stop-color="#ff8a95" />
+                        <stop offset="55%" stop-color="#ff3348" />
+                        <stop offset="100%" stop-color="#d1182e" />
+                    </radialGradient>
+                    <radialGradient id="aceGlow" gradientUnits="userSpaceOnUse" cx="32" cy="34" r="13">
+                        <stop offset="0%" stop-color="#ff2d45" stop-opacity="0.55" />
+                        <stop offset="100%" stop-color="#ff2d45" stop-opacity="0" />
+                    </radialGradient>
                 </defs>
-                <path d="M32 4l24 14v28L32 60 8 46V18z" fill="url(#logoGrad)" stroke="#2b3242" stroke-width="2"/>
-                <path d="M32 16l13 7.5v15L32 46l-13-7.5v-15z" fill="rgba(15, 17, 22, 0.7)" stroke="#2b3242" stroke-width="1.5"/>
+                <g fill="#d55df0" stroke="#2a1745" stroke-width="1.6" stroke-linejoin="round">
+                    <path d="M48.6 18.2l4.5 1.9 1.9 4.5-1.9 4.5-4.5 1.9-4.5-1.9-1.9-4.5 1.9-4.5z"/>
+                    <path d="M32 46.6l4.5 1.9 1.9 4.5-1.9 4.5-4.5 1.9-4.5-1.9-1.9-4.5 1.9-4.5z"/>
+                    <path d="M15.4 18.2l4.5 1.9 1.9 4.5-1.9 4.5-4.5 1.9-4.5-1.9-1.9-4.5 1.9-4.5z"/>
+                </g>
+                <g fill="#ff4058">
+                    <circle cx="48.6" cy="24.6" r="2.4"/>
+                    <circle cx="32" cy="53" r="2.4"/>
+                    <circle cx="15.4" cy="24.6" r="2.4"/>
+                </g>
+                <path d="M32 8L54.5 47H9.5z" fill="#1a1229" stroke="#2a1745" stroke-width="6.5" stroke-linejoin="round"/>
+                <path d="M32 8L54.5 47H9.5z" fill="#1a1229" stroke="url(#aceRim)" stroke-width="2.8" stroke-linejoin="round"/>
+                <circle cx="32" cy="34" r="13" fill="url(#aceGlow)"/>
+                <g stroke="url(#aceRim)" stroke-width="4.2" stroke-linecap="round">
+                    <path d="M32 34V11"/>
+                    <path d="M32 34L52 45.5"/>
+                    <path d="M32 34L12 45.5"/>
+                </g>
+                <path d="M32 26L39.8 39.5H24.2z" fill="url(#aceCore)" stroke="#2a1745" stroke-width="1.8" stroke-linejoin="round"/>
             </svg>
         </span>
         <span class="logo-text">
@@ -1719,13 +1747,13 @@
     }
 </script>
 
-<script src="src/app.js?v=8"></script>
-<script src="src/data.js?v=8"></script>
-<script src="src/builtInSets.js?v=8"></script>
-<script src="src/assets.js?v=8"></script>
-<script src="src/icons.js?v=8"></script>
-<script src="src/colors.js?v=8"></script>
-<script src="src/live.js?v=8"></script>
+<script src="src/app.js?v=13"></script>
+<script src="src/data.js?v=13"></script>
+<script src="src/builtInSets.js?v=13"></script>
+<script src="src/assets.js?v=13"></script>
+<script src="src/icons.js?v=13"></script>
+<script src="src/colors.js?v=13"></script>
+<script src="src/live.js?v=13"></script>
 <script>
     $(document).ready(function () {
         $('.pokeselect').select2();
