@@ -1,0 +1,5 @@
+IBM Plex Sans and IBM Plex Mono
+Copyright (c) 2017 IBM Corp. with Reserved Font Name "Plex".
+These fonts are licensed under the SIL Open Font License, Version 1.1:
+https://openfontlicense.org/open-font-license-official-text/
+Only the Latin subsets are included here, as served by Google Fonts.

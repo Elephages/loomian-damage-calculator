@@ -2,6 +2,19 @@
 
 This is the repository for the Loomian Legacy Damage Calculator
 
+## About this version
+
+This is a restyled copy of [saucesoy's Loomian Legacy Damage Calculator](https://github.com/saucesoy/Damage-Calculator).
+The damage calculations are the original's; this version changes how the page looks and responds:
+
+- A dark design based on the Eleon Adventures Damage Calculator, with an Ace Disc logo.
+- Loomian, item, type and move-category icons from the Loomian Legacy wiki (in `img/`).
+- Colour coding for status, stat stages, crits, weather and type effectiveness (`src/colors.js`).
+- Results update while you type (`src/live.js`), and dropdowns and start-up are faster.
+- jQuery, Select2 and the IBM Plex fonts are bundled in `vendor/`, so the page loads from one site.
+
+Like the original, it is licensed under the GNU GPL v3 (see `LICENSE`).
+
 ## Contributing
 
 There are 3 areas you can contribute to: loomian data, moves data, and set data.

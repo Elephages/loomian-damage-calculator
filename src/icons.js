@@ -93,8 +93,9 @@
         } else if (/^(primaryType|secondaryType)[12]$|^bpType$/.test(id)) {
             kind = "type";
         } else if (/^move(One|Two|Three|Four)[12]$|^moveBPDropdown\d?$/.test(id)) {
-            // The move row already shows the type and category beside the chosen move, so only the list gets icons.
-            if (chosen && /[12]$/.test(id)) return state.text;
+            // Only the open list gets icons; the chosen move shows as plain text in every move dropdown
+            // (the move rows already show its type and category), so all of them line up the same.
+            if (chosen) return state.text;
             kind = "move";
         } else {
             return state.text;

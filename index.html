@@ -6,24 +6,14 @@
     <title>Damage Calculator - Loomian Legacy</title>
     <meta name="description" content="The premier Loomian Legacy Damage Calculator. A must-have tool for competitive Loomian Legacy battling.">
     <meta name="keywords" content="Loomian Legacy, Loomian Legacy Damage Calculator, Loomian Legacy Damage Calc, Loomian Legacy PvP, LL Damage Calculator, LL Damage Calc, Damage Calculator, Swoldex">
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-148355292-1"></script>
-    <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-
-        gtag('config', 'UA-148355292-1');
-    </script>
-<script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.4.1.min.js"></script>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/css/select2.min.css" rel="stylesheet" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js"></script>
-<script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.2/rollups/md5.js"></script>
-<script type="text/javascript" src="https://cdn.jsdelivr.net/gh/nodeca/pako@7abdb13e/dist/pako.min.js"></script>
     <meta name="theme-color" content="#0f1116">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link href="src/style.css?v=24" rel="stylesheet">
+    <!-- Everything the page needs to show comes from this site; only pako (used for saved sets) loads from outside, without holding the page up. -->
+    <link rel="preload" href="vendor/fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+    <link href="vendor/select2.min.css" rel="stylesheet">
+    <script src="vendor/jquery-3.4.1.min.js"></script>
+    <script src="vendor/select2.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/gh/nodeca/pako@7abdb13e/dist/pako.min.js"></script>
+    <link href="src/style.css?v=27" rel="stylesheet">
 </head>
 
 <body class="dark" onpagehide="saveCookie()">
@@ -1739,19 +1729,18 @@
     }
 </script>
 
-<script src="src/app.js?v=24"></script>
-<script src="src/data.js?v=24"></script>
-<script src="src/builtInSets.js?v=24"></script>
-<script src="src/assets.js?v=24"></script>
-<script src="src/icons.js?v=24"></script>
-<script src="src/colors.js?v=24"></script>
-<script src="src/live.js?v=24"></script>
+<script src="src/app.js?v=27"></script>
+<script src="src/data.js?v=27"></script>
+<script src="src/builtInSets.js?v=27"></script>
+<script src="src/assets.js?v=27"></script>
+<script src="src/icons.js?v=27"></script>
+<script src="src/colors.js?v=27"></script>
+<script src="src/live.js?v=27"></script>
 <script>
+    // The calculator has already built most of these by now; build only the ones that don't exist yet,
+    // instead of tearing down and rebuilding all of them (15 move lists of 465 moves each).
     $(document).ready(function () {
-        $('.pokeselect').select2();
-    });
-    $(document).ready(function () {
-        $('.moveSelect').select2();
+        $('.pokeselect, .moveSelect').filter(function () { return !$(this).data('select2'); }).select2();
     });
 </script>
 </body>

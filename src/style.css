@@ -8,7 +8,10 @@
 /* No animations anywhere: every change shows at once. */
 *, *::before, *::after { transition: none !important; animation: none !important; }
 
-/* IBM Plex Sans and Mono are linked from index.html, so they load alongside this file instead of after it. */
+/* IBM Plex Sans and Mono, bundled in vendor/fonts (Latin only). Sans is one variable file for every weight. */
+@font-face { font-family: "IBM Plex Sans"; font-style: normal; font-weight: 100 700; font-display: swap; src: url("../vendor/fonts/plex-sans.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 400; font-display: swap; src: url("../vendor/fonts/plex-mono-400.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "IBM Plex Mono"; font-style: normal; font-weight: 500; font-display: swap; src: url("../vendor/fonts/plex-mono-500.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
 
 :root {
   color-scheme: dark;
@@ -954,3 +957,11 @@ input.moveslbl[id*="MR"].has-icon { width: 28px !important; }
   .loomian-info .infogroup > div:has(> .moveSelect),
   .infogroup > div:has(> [id^="deleteSet"]) { flex-wrap: wrap; }
 }
+
+/* ---------- Dropdown fixes ---------- */
+/* The search box spans the list (the compact field width above must not apply to it). */
+.select2-container--default .select2-search--dropdown .select2-search__field { width: 100% !important; height: 28px; padding: 3px 8px; }
+/* Lists of 400+ Loomians or moves: rows out of view skip layout and painting until scrolled to. */
+/* Placeholder sizes match the real rows (a Loomian group is 60px, a move row 23px), so nothing jumps while scrolling. */
+.select2-results__options > .select2-results__option[role="group"] { content-visibility: auto; contain-intrinsic-size: auto 60px; }
+.select2-results__options > .select2-results__option:not([role="group"]) { content-visibility: auto; contain-intrinsic-size: auto 23px; }
