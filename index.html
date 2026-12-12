@@ -1,4 +1,8 @@
+<!DOCTYPE html>
+<html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Damage Calculator - Loomian Legacy</title>
     <meta name="description" content="The premier Loomian Legacy Damage Calculator. A must-have tool for competitive Loomian Legacy battling.">
     <meta name="keywords" content="Loomian Legacy, Loomian Legacy Damage Calculator, Loomian Legacy Damage Calc, Loomian Legacy PvP, LL Damage Calculator, LL Damage Calc, Damage Calculator, Swoldex">
@@ -10,16 +14,24 @@
 
         gtag('config', 'UA-148355292-1');
     </script>
-</head>
 <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.4.1.min.js"></script>
 <link href="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/css/select2.min.css" rel="stylesheet" />
 <script src="https://cdnjs.cloudflare.com/ajax/libs/select2/4.0.8/js/select2.min.js"></script>
 <script type="text/javascript" src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/3.1.2/rollups/md5.js"></script>
 <script type="text/javascript" src="https://cdn.jsdelivr.net/gh/nodeca/pako@7abdb13e/dist/pako.min.js"></script>
+    <link href="src/style.css" rel="stylesheet">
+</head>
 
-<body onpagehide="saveCookie()" style="min-width:116em; min-height:50em;">
-    <h1 id="title">Loomian Legacy Damage Calculator</h1>
+<body onpagehide="saveCookie()">
+    <header class="topbar">
+        <h1 id="title">Loomian Legacy Damage Calculator</h1>
+        <div class="topbar-actions">
+            <input type="checkbox" class="hiddenToUser" id="darkMode" onchange="toggleDarkMode()">
+            <label class="theme-toggle" for="darkMode" title="Switch between light and dark mode"><span class="theme-toggle-track"><span class="theme-toggle-thumb"></span></span>Dark Mode</label>
+        </div>
+    </header>
     <div class="wrap">
+        <section class="summary">
         <div class="results">
             <span class="infoBar" id="loom1Info">Select One To Show Detailed Results</span>
             <div>
@@ -120,6 +132,7 @@
             </div>
 
         </div>
+        </section>
 
         <div class="panel loomian-info">
             <fieldset id="loomian1">
@@ -144,6 +157,7 @@
                     <div>
                         <label id="formsLabel1" class="divAlign" style="display: none;">Forms:</label>
                         <select id="forms1" style="display: none;" onchange="loadSets(true, undefined, true)"></select>
+                    </div>
                     <div>
                         <label class="divAlign">Gender: </label>
 
@@ -525,28 +539,25 @@
 
                 <div class="infogroup">
                     <label class="divAlign">Current HP </label>
-                    <input id="currentHP1" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updatePercent()">/
+                    <input id="currentHP1" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updatePercent()"><span class="sep">/</span>
                     <label id="totalHP1">321</label>
-                    <input id="percentHP1" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updateNumber()">%
+                    <input id="percentHP1" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updateNumber()"><span class="sep">%</span>
                     <br>
                     <label class="divAlign">Current Ene </label>
-                    <input id="currentNRG1" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updatePercent()">/
+                    <input id="currentNRG1" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updatePercent()"><span class="sep">/</span>
                     <label id="totalNRG1">321</label>
-                    <input id="percentNRG1" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updateNumber()">%
+                    <input id="percentNRG1" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updateNumber()"><span class="sep">%</span>
                     <button class="right radiolbl fieldlbl entered" id="break1" onclick="loadBreakCalc('left')">Check Breakpoint</button>
                     <br>
                     <br>
 
-                    Health
-                    <div class="hpBar greenHPBar" id="hpBar1" style="background: linear-gradient(to right, green 100%, white 0%);">
-                    <br>
-                    Energy
-                    <div class="hpBar blueNRGBar" id="nrgBar1" style="background: linear-gradient(to right, rgba(0,150,255) 100%, white 0%);">
-
+                    <div class="bars">
+                        <span class="bar-label">Health</span>
+                        <div class="bar-track"><div class="hpBar greenHPBar" id="hpBar1"></div></div>
+                        <span class="bar-label">Energy</span>
+                        <div class="bar-track"><div class="hpBar blueNRGBar" id="nrgBar1"></div></div>
                     </div>
                 </div>
-                <br>
-                <br>
                 <div class="infogroup">
 
                     <div>
@@ -700,7 +711,7 @@
             </fieldset>
 
         </div>
-        <div class="panel">
+        <div class="panel field-panel">
             <fieldset class="field">
                 <legend align="center">
                     Field
@@ -1053,7 +1064,7 @@
                     <div>
                         <label id="formsLabel2" class="divAlign" style="display: none;">Forms:</label>
                         <select id="forms2" style="display: none;" onchange="loadSets(undefined, true, true)"></select>
-                    <div>
+                    </div>
 
                     <div>
                         <label class="divAlign">Gender: </label>
@@ -1435,29 +1446,25 @@
 
                 <div class="infogroup">
                     <label class="divAlign">Current HP </label>
-                    <input id="currentHP2" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updatePercent()">/
+                    <input id="currentHP2" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updatePercent()"><span class="sep">/</span>
                     <label id="totalHP2">321</label>
-                    <input id="percentHP2" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updateNumber()">%
+                    <input id="percentHP2" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updateNumber()"><span class="sep">%</span>
                     <br>
                     <label class="divAlign">Current Ene </label>
-                    <input id="currentNRG2" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updatePercent()">/
+                    <input id="currentNRG2" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updatePercent()"><span class="sep">/</span>
                     <label id="totalNRG2">321</label>
-                    <input id="percentNRG2" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updateNumber()">%
+                    <input id="percentNRG2" type="number" min=0 max=100 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="updateNumber()"><span class="sep">%</span>
                     <button class="right radiolbl fieldlbl entered" id="break2" onclick="loadBreakCalc('right')">Check Breakpoint</button>
                     <br>
                     <br>
 
-                    Health
-                    <div class="hpBar greenHPBar" id="hpBar2" style="background: linear-gradient(to right, green 100%, white 0%);">
-                    <br>
-                    Energy
-                    <div class="hpBar blueNRGBar" id="nrgBar2" style="background: linear-gradient(to right, rgba(0,150,255) 100%, white 0%);">
-
-
+                    <div class="bars">
+                        <span class="bar-label">Health</span>
+                        <div class="bar-track"><div class="hpBar greenHPBar" id="hpBar2"></div></div>
+                        <span class="bar-label">Energy</span>
+                        <div class="bar-track"><div class="hpBar blueNRGBar" id="nrgBar2"></div></div>
                     </div>
                 </div>
-                <br>
-                <br>
                 <div class="infogroup">
 
                     <div>
@@ -1615,86 +1622,70 @@
           
         <div class="breakpoint">
             <fieldset>
-                <legend align="center" style="font-size: 1.5em; font-weight: bold;">
+                <legend align="center">
                     Energy Breakpoint Calculator
                 </legend>
-                <div>
-                    <label style="width: 240px;" align="right" class="divAlign">Type: </label>
-                    <select class="moveSelect" id="bpType" onchange="loadMoves()"></select>
-                 </div>
-                <div>
-                    <label style="width: 240px;" align="right" class="divAlign">Ability: </label>
-                    <select class="moveSelect" id="abilityBPDropdown" onchange="loadMoves()">
-                        <option>None</option>
-                    </select>
+                <div class="bp-settings">
+                    <div class="bp-field"><span>Type</span>
+                        <select class="moveSelect" id="bpType" onchange="loadMoves()"></select>
+                    </div>
+                    <div class="bp-field"><span>Ability</span>
+                        <select class="moveSelect" id="abilityBPDropdown" onchange="loadMoves()">
+                            <option>None</option>
+                        </select>
+                    </div>
+                    <div class="bp-field"><span>Item</span>
+                        <select class="moveSelect" id="itemBP" onchange="loadMoves()">
+                            <option>None</option>
+                        </select>
+                    </div>
+                    <div class="bp-toggles">
+                        <input type="checkbox" class="hiddenToUser" id="motivational3" onchange="loadMoves()">
+                        <label class="radiolbl fieldlbl entered" for="motivational3">Ally Has Motivational</label>
+                        <input type="checkbox" class="hiddenToUser" id="coerce3" onchange="loadMoves()">
+                        <label class="radiolbl fieldlbl entered" for="coerce3">Enemy Has Reign</label>
+                    </div>
                 </div>
-
-                <div>
-                    <label style="width: 240px;" align="right" class="divAlign">Item: </label>
-                    <select class="moveSelect" id="itemBP" onchange="loadMoves()">
-                         <option>None</option>
-                    </select>
-                 </div>
-                 <div align="center" style="padding-top: 1px;">
-                    <input type="checkbox" class="hiddenToUser" id="motivational3" onchange="loadMoves()">
-                    <label class="radiolbl fieldlbl entered" for="motivational3">Ally Has Motivational</label>
-                </div>
-                <div align="center" style="padding-top: 1px;">
-                    <input type="checkbox" class="hiddenToUser" id="coerce3" onchange="loadMoves()">
-                    <label class="radiolbl fieldlbl entered" for="coerce3">Enemy Has Reign</label>
-                </div>
-                <table>
-                    <thead>
-                        <span style="padding-right: 95px; padding-left: 120px;">Move:</span>
-                        <span style="padding-right: 15px">Cost:</span>
-                        <span style="padding-right: 10px"># of Uses:</span>
-                        <span>Breakpoint:</span>
-                    </thead>
-                </table>    
-                <div style="padding-left:120px">
-                    <select class="moveSelect" id="moveBPDropdown" onchange="loadMoves()">
-                    </select>
-                    <input id="moveBPEnergy" value="0" readonly>
-                    <input class="moveslbl" id="moveBPTimes" value=1 type=number min=0 max=999
-                        onkeyup="this.value = restrict(this.value, this.min, this.max)"
-                        onchange="loadMoves()">
-                    <span id="moveBPResult">300</span>
-                </div>
-                <div style="padding-left:120px">
-                    <select class="moveSelect" id="moveBPDropdown2" onchange="loadMoves()">
-                    </select>
-                    <input id="moveBPEnergy2" value="0" readonly>
-                    <input class="moveslbl" id="moveBPTimes2" value=0 type=number min=0 max=999
-                        onkeyup="this.value = restrict(this.value, this.min, this.max)"
-                        onchange="loadMoves()">
-                </div>
-                <div style="padding-left:120px">
-                    <select class="moveSelect" id="moveBPDropdown3" onchange="loadMoves()">
-                    </select>
-                    <input id="moveBPEnergy3" value="0" readonly>
-                    <input class="moveslbl" id="moveBPTimes3" value=0 type=number min=0 max=999
-                        onkeyup="this.value = restrict(this.value, this.min, this.max)"
-                        onchange="loadMoves()">
-                </div>
-                <div style="padding-left:120px">
-                    <select class="moveSelect" id="moveBPDropdown4" onchange="loadMoves()">
-                    </select>
-                    <input id="moveBPEnergy4" value="0" readonly>
-                    <input class="moveslbl" id="moveBPTimes4" value=0 type=number min=0 max=999
-                        onkeyup="this.value = restrict(this.value, this.min, this.max)"
-                        onchange="loadMoves()">
+                <div class="bp-table">
+                    <div class="bp-row bp-head">
+                        <span>Move</span>
+                        <span>Cost</span>
+                        <span># of Uses</span>
+                        <span>Breakpoint</span>
+                    </div>
+                    <div class="bp-row">
+                        <select class="moveSelect" id="moveBPDropdown" onchange="loadMoves()"></select>
+                        <input id="moveBPEnergy" value="0" readonly>
+                        <input class="moveslbl" id="moveBPTimes" value=1 type=number min=0 max=999 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="loadMoves()">
+                        <span id="moveBPResult">300</span>
+                    </div>
+                    <div class="bp-row">
+                        <select class="moveSelect" id="moveBPDropdown2" onchange="loadMoves()"></select>
+                        <input id="moveBPEnergy2" value="0" readonly>
+                        <input class="moveslbl" id="moveBPTimes2" value=0 type=number min=0 max=999 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="loadMoves()">
+                        <span></span>
+                    </div>
+                    <div class="bp-row">
+                        <select class="moveSelect" id="moveBPDropdown3" onchange="loadMoves()"></select>
+                        <input id="moveBPEnergy3" value="0" readonly>
+                        <input class="moveslbl" id="moveBPTimes3" value=0 type=number min=0 max=999 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="loadMoves()">
+                        <span></span>
+                    </div>
+                    <div class="bp-row">
+                        <select class="moveSelect" id="moveBPDropdown4" onchange="loadMoves()"></select>
+                        <input id="moveBPEnergy4" value="0" readonly>
+                        <input class="moveslbl" id="moveBPTimes4" value=0 type=number min=0 max=999 onkeyup="this.value = restrict(this.value, this.min, this.max)" onchange="loadMoves()">
+                        <span></span>
+                    </div>
                 </div>
             </fieldset>
         </div>   
     </div>
 
-    <div class="contributors">
-        <input type="checkbox" class="hiddenToUser" id="darkMode" onchange="toggleDarkMode()">
-        <label class="radiolbl fieldlbl entered" for="darkMode">Dark Mode</label>
-        <br>
-        Made By: Sioist <br>Contributors: <br>- i_eaturface <br>- Free Sets Server <br>- Teambuilder: Fuzzy <br><br><a href="https://github.com/SauceSoy/Damage-Calculator">GitHub Repo</a>
-    </div>
-</body>
+    <footer class="contributors">
+        Made By: Sioist &middot; Contributors: i_eaturface, Free Sets Server, Teambuilder: Fuzzy &middot; <a href="https://github.com/SauceSoy/Damage-Calculator">GitHub Repo</a>
+    </footer>
+
 <script>
     function restrict(value, min, max) {
         if (parseInt(value) < min) {
@@ -1711,7 +1702,6 @@
     }
 </script>
 
-<link href="src/style.css" rel="stylesheet">
 <script src="src/app.js"></script>
 <script src="src/data.js"></script>
 <script src="src/builtInSets.js"></script>
@@ -1723,3 +1713,5 @@
         $('.moveSelect').select2();
     });
 </script>
+</body>
+</html>

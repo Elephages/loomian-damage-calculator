@@ -387,110 +387,8 @@ $(document).ready(load);
 
 //WORK IN PROGRESS ----------------------------------------------
 function toggleDarkMode() {
-    if (darkMode.checked) {
-        document.body.style.backgroundColor = "#222222";
-        document.body.style.color = "white";
-        let allFieldsets = document.querySelectorAll("fieldset");
-        for (let i = 0; i < allFieldsets.length; i++) {
-            allFieldsets[i].style.backgroundColor = "#424242";
-        }
-
-        let allInputs = document.querySelectorAll("input");
-        for (let j = 0; j < allInputs.length; j++) {
-            allInputs[j].style.backgroundColor = "#757575";
-            allInputs[j].style.color = "white";
-            allInputs[j].style.border = "1px solid #AAAAAA";
-        }
-
-        let allTextAreas = document.querySelectorAll("textarea");
-        for (let r = 0; r < allTextAreas.length; r++) {
-        	allTextAreas[r].style.backgroundColor = "#757575";
-        	allTextAreas[r].style.color = "white";
-        	allTextAreas[r].style.border = "1px solid #AAAAAA";
-        }
-
-        let allSelects = document.querySelectorAll("select");
-        for (let k = 0; k < allSelects.length; k++) {
-            allSelects[k].style.backgroundColor = "#545454";
-            allSelects[k].style.color = "white";
-        }
-
-        let allSelect2s = document.getElementsByClassName("pokeselect");
-        for (let l = 0; l < allSelect2s.length; l++) {
-            allSelect2s[l].style.color = "black";
-        }
-
-        let radioLabels = document.getElementsByClassName("radioLbl");
-        let resultLabels = document.getElementsByClassName("resultLbl");
-        let exportLabels = document.getElementsByClassName("exportLbl");
-        for (let p = 0; p < radioLabels.length; p++) {
-            radioLabels[p].style.backgroundColor = "#545454";
-            radioLabels[p].style.color = "white";
-        }
-        for (let q = 0; q < resultLabels.length; q++) {
-            resultLabels[q].style.backgroundColor = "#545454";
-            resultLabels[q].style.color = "white";
-            resultLabels[q].style.border = "1px solid #AAAAAA";
-        }
-        for (let o = 0; o < exportLabels.length; o++) {
-        	exportLabels[o].style.backgroundColor = "#545454";
-        	exportLabels[o].style.color = "white";
-        }
-    }
-    else {
-        document.body.style.backgroundColor = "white";
-        document.body.style.color = "black";
-        let allFieldsets = document.querySelectorAll("fieldset");
-        for (let i = 0; i < allFieldsets.length; i++) {
-            allFieldsets[i].style.backgroundColor = "#f1f4f9";
-        }
-
-        let allInputs = document.querySelectorAll("input");
-        for (let j = 0; j < allInputs.length; j++) {
-            allInputs[j].style.backgroundColor = "white";
-            allInputs[j].style.color = "black";
-            allInputs[j].style.borderStyle = "inset";
-            allInputs[j].style.borderColor = "initial";
-            allInputs[j].style.borderWidth = "2px";
-        }
-
-        let allTextAreas = document.querySelectorAll("textarea");
-        for (let r = 0; r < allTextAreas.length; r++) {
-        	allTextAreas[r].style.backgroundColor = "white";
-        	allTextAreas[r].style.color = "black";
-        	allTextAreas[r].style.borderStyle = "inset";
-        	allTextAreas[r].style.borderColor = "initial";
-        	allTextAreas[r].style.borderWidth = "2px";
-        }
-
-        let allSelects = document.querySelectorAll("select");
-        for (let k = 0; k < allSelects.length; k++) {
-            allSelects[k].style.backgroundColor = "white";
-            allSelects[k].style.color = "black";
-        }
-
-        let allSelect2s = document.getElementsByClassName("pokeselect");
-        for (let l = 0; l < allSelect2s.length; l++) {
-            allSelect2s[l].style.color = "black";
-        }
-
-        let radioLabels = document.getElementsByClassName("radioLbl");
-        let resultLabels = document.getElementsByClassName("resultLbl");
-        let exportLabels = document.getElementsByClassName("exportLbl");
-        for (let p = 0; p < radioLabels.length; p++) {
-            radioLabels[p].style.backgroundColor = "#e9e9e9";
-            radioLabels[p].style.color = "#555555";
-        }
-        for (let q = 0; q < resultLabels.length; q++) {
-            resultLabels[q].style.backgroundColor = "#e9e9e9";
-            resultLabels[q].style.color = "#555555";
-            resultLabels[q].style.border = "1px solid aaa";
-        }
-        for (let o = 0; o < exportLabels.length; o++) {
-        	exportLabels[o].style.backgroundColor = "#e9e9e9";
-        	exportLabels[o].style.color = "555555";
-        }
-    }
+    // The colours for both themes live in style.css; this only switches between them.
+    document.body.classList.toggle("dark", darkMode.checked);
 }
 
 function load() {
@@ -1560,38 +1458,38 @@ function updateHealthBar() {
     let nrgPercent2 = parseInt(percentNRG2.value);
 
     if (percent1 > 50) {
-        hpBar1.style = "background: linear-gradient(to right, green " + percent1 + "%, white 0%);";
+        hpBar1.style.width = percent1 + "%";
         hpBar1.classList.remove(hpBar1.classList[hpBar1.classList.length - 1]);
         hpBar1.classList.add("greenHPBar");
     }
     else if (percent1 > 20) {
-        hpBar1.style = "background: linear-gradient(to right, yellow " + percent1 + "%, white 0%);";
+        hpBar1.style.width = percent1 + "%";
         hpBar1.classList.remove(hpBar1.classList[hpBar1.classList.length - 1]);
         hpBar1.classList.add("yellowHPBar");
     }
     else {
-        hpBar1.style = "background: linear-gradient(to right, red " + percent1 + "%, white 0%);";
+        hpBar1.style.width = percent1 + "%";
         hpBar1.classList.remove(hpBar1.classList[hpBar1.classList.length - 1]);
         hpBar1.classList.add("redHPBar");
     }
 
     if (percent2 > 50) {
-        hpBar2.style = "background: linear-gradient(to right, green " + percent2 + "%, white 0%);";
+        hpBar2.style.width = percent2 + "%";
         hpBar2.classList.remove(hpBar2.classList[hpBar2.classList.length - 1]);
         hpBar2.classList.add("greenHPBar");
     }
     else if (percent2 > 20) {
-        hpBar2.style = "background: linear-gradient(to right, yellow " + percent2 + "%, white 0%);";
+        hpBar2.style.width = percent2 + "%";
         hpBar2.classList.remove(hpBar2.classList[hpBar2.classList.length - 1]);
         hpBar2.classList.add("yellowHPBar");
     }
     else {
-        hpBar2.style = "background: linear-gradient(to right, red " + percent2 + "%, white 0%);";
+        hpBar2.style.width = percent2 + "%";
         hpBar2.classList.remove(hpBar2.classList[hpBar2.classList.length - 1]);
         hpBar2.classList.add("redHPBar");
     }
-    nrgBar1.style = "background: linear-gradient(to right, rgba(0,150,255) " + nrgPercent1 + "%, white 0%);";
-    nrgBar2.style = "background: linear-gradient(to right, rgba(0,150,255) " + nrgPercent2 + "%, white 0%);";
+    nrgBar1.style.width = nrgPercent1 + "%";
+    nrgBar2.style.width = nrgPercent2 + "%";
 }
 
 function updatePercent() {
