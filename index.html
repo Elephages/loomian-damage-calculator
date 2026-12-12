@@ -23,40 +23,41 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-    <link href="src/style.css?v=21" rel="stylesheet">
+    <link href="src/style.css?v=24" rel="stylesheet">
 </head>
 
 <body class="dark" onpagehide="saveCookie()">
     <h1 id="title">
         <span class="logo-mark" aria-hidden="true">
-            <!-- The Ace Disc from Loomian Legacy, standing upright on one tip: straight sides and sharp
-                 points, a dark-purple rim, near-black body, lavender spokes into each corner, a small
-                 red core triangle, and a gem tucked behind the middle of each side. Centred in the tile. -->
-            <svg viewBox="0 0 64 64" focusable="false" shape-rendering="geometricPrecision">
+            <!-- The Ace Disc from Loomian Legacy, standing upright on one tip: straight sides with each
+                 corner cut flat as on the in-game disc, an even dark-purple rim, near-black body, lavender
+                 spokes ending flush on each cut corner, a small red core triangle, and a gem tucked behind
+                 the middle of each side. Centred in the tile. -->
+            <svg viewBox="4 4 56 56" focusable="false" shape-rendering="geometricPrecision">
                 <defs>
-                    <clipPath id="aceBody"><polygon points="32.00,48.47 14.51,18.17 49.49,18.17"/></clipPath>
-                    <radialGradient id="aceGlow" gradientUnits="userSpaceOnUse" cx="32.00" cy="28.27" r="9">
+                    <clipPath id="aceBody"><polygon points="34.90,48.21 29.10,48.21 16.37,26.16 19.27,21.13 44.73,21.13 47.63,26.16"/></clipPath>
+                    <radialGradient id="aceGlow" gradientUnits="userSpaceOnUse" cx="32.00" cy="31.83" r="9">
                         <stop offset="0%" stop-color="#b47cff" stop-opacity="0.45" />
                         <stop offset="100%" stop-color="#b47cff" stop-opacity="0" />
                     </radialGradient>
                 </defs>
-                <polygon points="37.54,16.57 34.30,19.81 29.70,19.81 26.46,16.57 26.46,11.98 29.70,8.73 34.30,8.73 37.54,11.98" fill="#6e45c4"/>
-                <polygon points="36.62,16.19 33.91,18.89 30.09,18.89 27.38,16.19 27.38,12.36 30.09,9.65 33.91,9.65 36.62,12.36" fill="#a575ee"/>
-                <polygon points="34.86,15.46 33.19,17.14 30.81,17.14 29.14,15.46 29.14,13.09 30.81,11.41 33.19,11.41 34.86,13.09" fill="#f2636a"/>
-                <polygon points="49.67,37.57 46.42,40.81 41.83,40.81 38.58,37.57 38.58,32.98 41.83,29.73 46.42,29.73 49.67,32.98" fill="#6e45c4"/>
-                <polygon points="48.74,37.19 46.04,39.89 42.21,39.89 39.50,37.19 39.50,33.36 42.21,30.65 46.04,30.65 48.74,33.36" fill="#a575ee"/>
-                <polygon points="46.99,36.46 45.31,38.14 42.94,38.14 41.26,36.46 41.26,34.09 42.94,32.41 45.31,32.41 46.99,34.09" fill="#f2636a"/>
-                <polygon points="25.42,37.57 22.17,40.81 17.58,40.81 14.33,37.57 14.33,32.98 17.58,29.73 22.17,29.73 25.42,32.98" fill="#6e45c4"/>
-                <polygon points="24.50,37.19 21.79,39.89 17.96,39.89 15.26,37.19 15.26,33.36 17.96,30.65 21.79,30.65 24.50,33.36" fill="#a575ee"/>
-                <polygon points="22.74,36.46 21.06,38.14 18.69,38.14 17.01,36.46 17.01,34.09 18.69,32.41 21.06,32.41 22.74,34.09" fill="#f2636a"/>
-                <polygon points="32.00,55.27 8.62,14.77 55.38,14.77" fill="#211735"/>
-                <polygon points="32.00,53.27 10.35,15.77 53.65,15.77" fill="#33245a"/>
-                <polygon points="32.00,49.67 13.47,17.57 50.53,17.57" fill="#45327a"/>
-                <polygon points="32.00,48.47 14.51,18.17 49.49,18.17" fill="#151020"/>
-                <g stroke="#a46ff0" stroke-width="4.6" clip-path="url(#aceBody)"><line x1="32.00" y1="28.27" x2="32.00" y2="50.47"/><line x1="32.00" y1="28.27" x2="12.77" y2="17.17"/><line x1="32.00" y1="28.27" x2="51.23" y2="17.17"/></g>
-                <circle cx="32.00" cy="28.27" r="9" fill="url(#aceGlow)"/>
-                <polygon points="32.00,34.67 26.46,25.07 37.54,25.07" fill="#3e2b6e"/>
-                <polygon points="32.00,32.87 28.02,25.97 35.98,25.97" fill="#f2636a"/>
+                <polygon points="37.54,19.33 34.30,22.58 29.70,22.58 26.46,19.33 26.46,14.74 29.70,11.49 34.30,11.49 37.54,14.74" fill="#6e45c4"/>
+                <polygon points="36.62,18.95 33.91,21.65 30.09,21.65 27.38,18.95 27.38,15.12 30.09,12.41 33.91,12.41 36.62,15.12" fill="#a575ee"/>
+                <polygon points="34.86,18.22 33.19,19.90 30.81,19.90 29.14,18.22 29.14,15.85 30.81,14.17 33.19,14.17 34.86,15.85" fill="#f2636a"/>
+                <polygon points="50.36,41.53 47.11,44.78 42.52,44.78 39.27,41.53 39.27,36.94 42.52,33.69 47.11,33.69 50.36,36.94" fill="#6e45c4"/>
+                <polygon points="49.44,41.15 46.73,43.85 42.90,43.85 40.20,41.15 40.20,37.32 42.90,34.61 46.73,34.61 49.44,37.32" fill="#a575ee"/>
+                <polygon points="47.68,40.42 46.00,42.10 43.63,42.10 41.95,40.42 41.95,38.05 43.63,36.37 46.00,36.37 47.68,38.05" fill="#f2636a"/>
+                <polygon points="24.73,41.53 21.48,44.78 16.89,44.78 13.64,41.53 13.64,36.94 16.89,33.69 21.48,33.69 24.73,36.94" fill="#6e45c4"/>
+                <polygon points="23.80,41.15 21.10,43.85 17.27,43.85 14.56,41.15 14.56,37.32 17.27,34.61 21.10,34.61 23.80,37.32" fill="#a575ee"/>
+                <polygon points="22.05,40.42 20.37,42.10 18.00,42.10 16.32,40.42 16.32,38.05 18.00,36.37 20.37,36.37 22.05,38.05" fill="#f2636a"/>
+                <polygon points="37.38,52.51 26.62,52.51 11.40,26.16 16.78,16.83 47.22,16.83 52.60,26.16" fill="#211735"/>
+                <polygon points="36.81,51.51 27.19,51.51 12.56,26.16 17.36,17.83 46.64,17.83 51.44,26.16" fill="#33245a"/>
+                <polygon points="35.48,49.21 28.52,49.21 15.21,26.16 18.69,20.13 45.31,20.13 48.79,26.16" fill="#45327a"/>
+                <polygon points="34.90,48.21 29.10,48.21 16.37,26.16 19.27,21.13 44.73,21.13 47.63,26.16" fill="#151020"/>
+                <g stroke="#a46ff0" stroke-width="4.8" clip-path="url(#aceBody)"><line x1="32.00" y1="31.83" x2="32.00" y2="63.83"/><line x1="32.00" y1="31.83" x2="4.29" y2="15.83"/><line x1="32.00" y1="31.83" x2="59.71" y2="15.83"/></g>
+                <circle cx="32.00" cy="31.83" r="9" fill="url(#aceGlow)"/>
+                <polygon points="32.00,38.63 26.11,28.43 37.89,28.43" fill="#3e2b6e"/>
+                <polygon points="32.00,36.73 27.76,29.38 36.24,29.38" fill="#f2636a"/>
             </svg>
         </span>
         <span class="logo-text">
@@ -1738,13 +1739,13 @@
     }
 </script>
 
-<script src="src/app.js?v=21"></script>
-<script src="src/data.js?v=21"></script>
-<script src="src/builtInSets.js?v=21"></script>
-<script src="src/assets.js?v=21"></script>
-<script src="src/icons.js?v=21"></script>
-<script src="src/colors.js?v=21"></script>
-<script src="src/live.js?v=21"></script>
+<script src="src/app.js?v=24"></script>
+<script src="src/data.js?v=24"></script>
+<script src="src/builtInSets.js?v=24"></script>
+<script src="src/assets.js?v=24"></script>
+<script src="src/icons.js?v=24"></script>
+<script src="src/colors.js?v=24"></script>
+<script src="src/live.js?v=24"></script>
 <script>
     $(document).ready(function () {
         $('.pokeselect').select2();
